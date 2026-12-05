@@ -3,7 +3,7 @@
 import { relations } from "drizzle-orm";
 import { boolean, jsonb, pgEnum, text, timestamp,varchar, uniqueIndex } from "drizzle-orm/pg-core";
 import { pgTable } from "./table";
-import { index } from "drizzle-orm/gel-core";
+import { index } from "drizzle-orm/pg-core";
 /** @format */
 
 

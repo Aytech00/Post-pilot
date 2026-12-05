@@ -17,7 +17,7 @@ export default function EmptyState({ status }: { status: PostStatus }) {
     },
     published: {
       title: "No posts published yet",
-      desc: "Once posts go live, they’ll appear here with engagement stats.",
+      desc: "Posts you publish will appear here.",
       icon: <CheckCircle2 className="w-10 h-10 text-gray-400 mx-auto mb-3" />,
     },
     failed: {

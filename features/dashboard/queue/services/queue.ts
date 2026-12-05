@@ -21,6 +21,21 @@ export async function fetchQueue() {
   };
 }
 
+export async function createQueuePost(body: {
+  platform: "X" | "LinkedIn";
+  content: string;
+  scheduledFor: string; // ISO
+}) {
+  const res = await fetch("/api/queue", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const json = await parseJsonSafe(res);
+  if (!res.ok) throw new Error(json?.message ?? "Create failed");
+  return json;
+}
+
 export async function generateQueue(count: number) {
   const res = await fetch("/api/queue/generate", {
     method: "POST",

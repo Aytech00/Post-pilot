@@ -4,12 +4,18 @@ export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
 import { db } from "@/db/drizzle";
-import { queuePost, styleGuide } from "@/db/schema";
+import { postingSettings, queuePost, styleGuide } from "@/db/schema";
 import { and, asc, eq } from "drizzle-orm";
 import { requireUser } from "@/lib/session";
+import {
+  addDaysToDay,
+  dayOf,
+  resolveTimeZone,
+  zonedTimeToUtc,
+} from "@/lib/time/timezone";
 
-// Lagos time-ish scheduling: we'll just pick "09:00" local-like times.
-// (True timezone scheduling comes later; this is good enough for MVP.)
+// Slot hours are wall-clock times in the user's configured timezone
+// (posting_settings.timezone), converted to absolute instants with DST applied.
 const DEFAULT_HOURS = [9, 13, 17];
 
 type Payload = {
@@ -67,7 +73,15 @@ export async function POST(req: Request) {
       });
     }
 
-    const scheduleTimes = buildScheduleTimes(start, days, drafts.length);
+    // Users who never saved posting settings get the column default (UTC).
+    const timeZone = await db
+      .select({ timezone: postingSettings.timezone })
+      .from(postingSettings)
+      .where(eq(postingSettings.userId, u.id))
+      .limit(1)
+      .then((r) => resolveTimeZone(r[0]?.timezone));
+
+    const scheduleTimes = buildScheduleTimes(start, days, drafts.length, timeZone);
 
     const now = new Date();
     for (let i = 0; i < drafts.length; i++) {
@@ -155,18 +169,29 @@ function parseFrequency(raw: string) {
  * Build N timestamps inside [start, start+days).
  * Evenly spreads over days and uses DEFAULT_HOURS slots.
  */
-function buildScheduleTimes(start: Date, days: number, n: number) {
+function buildScheduleTimes(
+  start: Date,
+  days: number,
+  n: number,
+  timeZone: string
+) {
   const times: Date[] = [];
-  const startDay = new Date(start);
-  startDay.setMinutes(0, 0, 0);
+  // Calendar day of `start` as seen in the user's timezone.
+  const startDay = dayOf(start, timeZone);
 
-  // create slot list
+  // create slot list: each day's 9/13/17 wall-clock time in the user's tz
   const slots: Date[] = [];
   for (let d = 0; d < days; d++) {
+    const day = addDaysToDay(startDay, d);
     for (const h of DEFAULT_HOURS) {
-      const dt = new Date(startDay);
-      dt.setDate(startDay.getDate() + d);
-      dt.setHours(h, 0, 0, 0);
+      const dt = zonedTimeToUtc(
+        day.getUTCFullYear(),
+        day.getUTCMonth() + 1,
+        day.getUTCDate(),
+        h,
+        0,
+        timeZone
+      );
       if (dt > start) slots.push(dt);
     }
   }

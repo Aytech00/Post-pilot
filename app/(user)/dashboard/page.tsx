@@ -297,7 +297,7 @@ export default function OverviewPage() {
               <Brain className="w-8 h-8 mb-4 opacity-90" />
               <h3 className="text-lg font-semibold mb-2">Your Voice Profile</h3>
               <p className="text-sm text-purple-100 mb-4">
-                AI is trained on your style and ready to generate content
+                Your style guide is used to generate content
               </p>
               <Link
                 href="/dashboard/style-guide"

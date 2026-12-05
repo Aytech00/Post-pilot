@@ -25,6 +25,9 @@ export type GeneratedPost = {
   content: string;
 };
 
+// Untrusted shape of each post as returned by the model, before validation.
+type RawPost = { platform?: unknown; content?: unknown };
+
 function clamp(n: number, min: number, max: number) {
   return Math.min(Math.max(n, min), max);
 }
@@ -148,12 +151,14 @@ ${schemaHint}
   if (!raw) throw new Error("AI returned empty output");
 
   const parsed = safeJsonParse(raw);
-  const posts = Array.isArray(parsed?.posts) ? parsed.posts : [];
+  const posts: RawPost[] = Array.isArray(parsed?.posts) ? parsed.posts : [];
 
   const out: GeneratedPost[] = posts
-    .filter((p: any) => platforms.includes(p?.platform))
-    .map((p: any) => ({
-      platform: p.platform as Platform,
+    .filter((p): p is RawPost & { platform: Platform } =>
+      (platforms as readonly unknown[]).includes(p?.platform)
+    )
+    .map((p) => ({
+      platform: p.platform,
       content: String(p.content ?? "").trim(),
     }))
     .filter((p) => p.content.length > 0)

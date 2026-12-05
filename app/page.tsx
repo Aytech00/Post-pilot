@@ -41,8 +41,8 @@ export default function LandingPage() {
                 AI Generates Posts
               </h3>
               <p className="text-gray-400 leading-relaxed">
-                Claude AI creates engaging content in your unique voice,
-                optimized for each platform automatically.
+                AI drafts posts in your voice from your style guide, with
+                length limits applied for each platform.
               </p>
             </div>
 
@@ -50,10 +50,10 @@ export default function LandingPage() {
               <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
                 <Send className="w-6 h-6 text-green-400" />
               </div>
-              <h3 className="text-2xl font-semibold mb-4">Auto-Publishes</h3>
+              <h3 className="text-2xl font-semibold mb-4">Review &amp; Schedule</h3>
               <p className="text-gray-400 leading-relaxed">
-                Posts go live on X and LinkedIn on schedule. Track engagement
-                and refine your strategy over time.
+                Review drafts in a queue, then schedule posts for X and
+                LinkedIn on a calendar.
               </p>
             </div>
           </div>

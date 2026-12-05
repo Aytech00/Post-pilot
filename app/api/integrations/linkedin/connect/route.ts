@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
   );
   authUrl.searchParams.set(
     "scope",
-    "openid profile email w_member_social r_basicprofile"
+    "openid profile email w_member_social"
   );
   authUrl.searchParams.set("state", state);
 

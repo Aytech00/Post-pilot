@@ -180,7 +180,7 @@ export default function IntegrationsClient({ initialConnections }: Props) {
                   } connected`}
             </p>
             <p className="text-sm text-gray-600 mt-1">
-              Connect platforms to enable auto-publishing and analytics.
+              Connect your accounts so PostPilot can publish to them.
             </p>
           </div>
 
@@ -308,7 +308,7 @@ export default function IntegrationsClient({ initialConnections }: Props) {
               {c.status === "disconnected" && (
                 <div className=" border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
                   <p className="font-semibold mb-1">Not connected</p>
-                  <p className="text-sm">Connect to enable auto-publishing and post analytics.</p>
+                  <p className="text-sm">Connect to enable publishing to this platform.</p>
                 </div>
               )}
             </div>

@@ -11,17 +11,17 @@ const inter = Inter({
 const satoshi = localFont({
   src: [
     {
-      path: "./fonts/web/fonts/Satoshi-Regular.woff2",
+      path: "./Fonts/WEB/fonts/Satoshi-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/web/fonts/Satoshi-Medium.woff2",
+      path: "./Fonts/WEB/fonts/Satoshi-Medium.woff2",
       weight: "500",
       style: "normal",
     },
     {
-      path: "./fonts/web/fonts/Satoshi-Bold.woff2",
+      path: "./Fonts/WEB/fonts/Satoshi-Bold.woff2",
       weight: "700",
       style: "normal",
     },

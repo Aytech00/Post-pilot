@@ -7,6 +7,7 @@ import { integrationConnection } from "@/db/schema";
 import { encryptToken } from "@/lib/encryption";
 import { eq, and } from "drizzle-orm";
 import { nanoid } from "nanoid";
+import { permissionsFromScope } from "@/lib/publishing/scopes";
 
 export async function GET(req: NextRequest) {
   const session = await auth.api.getSession({
@@ -99,7 +100,7 @@ export async function GET(req: NextRequest) {
             ? encryptToken(tokens.refresh_token)
             : null,
           expiresAt,
-          permissions: ["write"],
+          permissions: permissionsFromScope(tokens.scope, "w_member_social", ["write"]),
           connectedAt: new Date(),
           error: null,
           updatedAt: new Date(),
@@ -118,7 +119,7 @@ export async function GET(req: NextRequest) {
           ? encryptToken(tokens.refresh_token)
           : null,
         expiresAt,
-        permissions: ["write"],
+        permissions: permissionsFromScope(tokens.scope, "w_member_social", ["write"]),
         connectedAt: new Date(),
       });
     }

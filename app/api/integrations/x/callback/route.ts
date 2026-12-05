@@ -6,6 +6,7 @@
  import { eq, and } from "drizzle-orm";
  import { nanoid } from "nanoid";
 import { requireUser } from "@/lib/session";
+import { permissionsFromScope } from "@/lib/publishing/scopes";
 
  export async function GET(req: NextRequest) {
   const u = await requireUser()
@@ -104,7 +105,7 @@ import { requireUser } from "@/lib/session";
              ? encryptToken(tokens.refresh_token)
              : null,
            expiresAt,
-           permissions: ["read", "write"],
+           permissions: permissionsFromScope(tokens.scope, "tweet.write", ["read", "write"]),
            connectedAt: new Date(),
            error: null,
            updatedAt: new Date(),
@@ -123,7 +124,7 @@ import { requireUser } from "@/lib/session";
            ? encryptToken(tokens.refresh_token)
            : null,
          expiresAt,
-         permissions: ["read", "write"],
+         permissions: permissionsFromScope(tokens.scope, "tweet.write", ["read", "write"]),
          connectedAt: new Date(),
        });
      }
