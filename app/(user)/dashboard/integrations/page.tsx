@@ -49,8 +49,7 @@ export default async function IntegrationsPage() {
       <div>
         <h2 className="text-3xl font-bold text-gray-900">Integrations</h2>
         <p className="text-gray-600 text-sm mt-1">
-          Connect your accounts so PostPilot can publish automatically on your
-          schedule.
+          Connect your accounts so PostPilot can publish to them.
         </p>
       </div>
 

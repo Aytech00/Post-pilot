@@ -50,9 +50,45 @@ through a full end-to-end test against live external services.
 
 ## Screenshots
 
-Screenshots are not included yet. They have to be captured from a running
-instance with a real database and sign-in, and none have been added. Contributions
-welcome in `docs/screenshots/`.
+Captured from a local instance with a fresh account (no drafts, no connected
+accounts), so most screens show their empty states.
+
+**Landing page**
+
+![Landing page](docs/screenshots/01-landing.jpg)
+
+**Setup wizard** — capture your voice in four steps.
+
+![Setup wizard](docs/screenshots/02-setup-wizard.jpg)
+
+**Overview** — stats, recent posts and quick actions.
+
+![Overview](docs/screenshots/03-overview.jpg)
+
+> The Autopilot card is a saved on/off toggle only. Automatic publishing is not
+> implemented, so its wording overstates what happens today.
+
+**Content queue** — drafts, scheduled, published and failed tabs with search and filters.
+
+![Content queue](docs/screenshots/04-queue.jpg)
+
+**Calendar** — week and month views in your configured timezone, with an "Add post" button.
+
+![Calendar](docs/screenshots/05-calendar.jpg)
+
+**Integrations** — connect X and LinkedIn with OAuth.
+
+![Integrations](docs/screenshots/06-integrations.jpg)
+
+**Style guide** — edit your voice, topics and preferences.
+
+![Style guide](docs/screenshots/07-style-guide.jpg)
+
+> Known issue at capture time: the saved tone isn't highlighted when this page
+> loads, even though it is stored.
+
+Not shown yet: populated queue and calendar views, and connected accounts. These
+need an OpenAI key and real X/LinkedIn authorizations.
 
 ## Tech stack
 
